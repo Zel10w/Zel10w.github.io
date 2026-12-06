@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zel10w — Grok Remote MCP Workbench &amp; grok-mcp-kit</title>
+  <meta name="description" content="Open-source Remote MCP server, security policy gateway, and conformance linter for Grok 4.7, Grok Build, and xAI Responses API by Zel10w (@ZongWong682864).">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zel10w — Grok Remote MCP Workbench &amp; grok-mcp-kit">
+  <meta property="og:description" content="Interactive Grok Remote MCP Config Studio, Schema Token-Budget Linter, and zero-dependency Python policy gateway.">
+  <meta property="og:url" content="https://zel10w.github.io/">
+  <meta property="og:image" content="https://zel10w.github.io/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@ZongWong682864">
+  <meta name="twitter:title" content="Zel10w — Grok Remote MCP Workbench">
+  <meta name="twitter:description" content="Zero-dependency Remote MCP server, policy proxy, and 10-point conformance CLI for Grok 4.7 &amp; Grok Build.">
+  <meta name="twitter:image" content="https://zel10w.github.io/og-card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">Z</span>
+        <span>Zel10w</span>
+        <span class="brand-sub">/ grok-mcp-kit</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#studio">Config Studio</a>
+        <a href="#linter">Budget Linter</a>
+        <a href="#architecture">Architecture</a>
+        <a href="https://github.com/Zel10w/grok-mcp-kit" class="nav-ext" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://x.com/ZongWong682864" class="nav-ext" target="_blank" rel="noopener">@ZongWong682864</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="hero-eyebrow">Zel10w · Open-Source Tooling for Grok 4.7 &amp; Grok Build</p>
+        <h1>Hardened Remote MCP Infrastructure for Grok.</h1>
+        <p class="hero-lead">
+          <code>grok-mcp-kit</code> is a zero-dependency Python Remote MCP server, policy reverse proxy,
+          and 10-point conformance CLI built around xAI's real Remote MCP behavior—dual Authorization
+          headers, missing client-side <code>require_approval</code> gates, and Grok 4.7 context budgets.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#studio" class="btn btn-primary">Open Config Studio</a>
+          <a href="#linter" class="btn btn-secondary">Inspect Schema Budget</a>
+          <a href="https://github.com/Zel10w/grok-mcp-kit" class="btn btn-secondary" target="_blank" rel="noopener">View Source on GitHub</a>
+        </div>
+
+        <div class="metrics-strip" role="list" aria-label="Project technical highlights">
+          <div class="metric-cell" role="listitem">
+            <span class="metric-value">0 deps</span>
+            <span class="metric-label">Python 3.11+ standard library only</span>
+          </div>
+          <div class="metric-cell" role="listitem">
+            <span class="metric-value">10 checks</span>
+            <span class="metric-label">Automated Grok MCP doctor suite</span>
+          </div>
+          <div class="metric-cell" role="listitem">
+            <span class="metric-value">5 targets</span>
+            <span class="metric-label">xAI SDK, Responses, Vercel, CLI, Bot</span>
+          </div>
+          <div class="metric-cell" role="listitem">
+            <span class="metric-value">2025-03-26</span>
+            <span class="metric-label">Stateless Streamable HTTP MCP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-num">01 / Integration Studio</span>
+            <h2>Grok Remote MCP Config Studio</h2>
+            <p class="section-desc">
+              Configure your MCP endpoint once and generate validated snippets for all 5 Grok integration
+              surfaces—automatically handling parameter differences like <code>allowed_tool_names</code> vs
+              <code>allowed_tools</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="workbench-grid">
+          <form class="panel" onsubmit="return false;" aria-label="Grok MCP server parameters">
+            <div class="field-group">
+              <label class="field-label" for="server-url-input">Server URL</label>
+              <input id="server-url-input" class="input" type="url" value="https://mcp.zel10w.dev/mcp" placeholder="https://your-host.example.com/mcp">
+              <p class="field-hint">Must be public HTTPS for production xAI API &amp; Connectors.</p>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="server-label-input">Server Label</label>
+              <input id="server-label-input" class="input" type="text" value="grok-mcp-kit" placeholder="grok-mcp-kit">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="server-desc-input">Server Description</label>
+              <input id="server-desc-input" class="input" type="text" value="Read-only MCP auditing and Grok budget diagnostics">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="model-select">Grok Model</label>
+              <select id="model-select" class="select">
+                <option value="grok-4.7" selected>grok-4.7 (Latest)</option>
+                <option value="grok-4.6">grok-4.6</option>
+                <option value="grok-build-0.1">grok-build-0.1</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Authorization Mode</span>
+              <div class="segmented" role="group" aria-label="Authorization mode">
+                <button type="button" class="seg-btn active" data-auth-mode="bearer">Bearer</button>
+                <button type="button" class="seg-btn" data-auth-mode="raw">Raw</button>
+                <button type="button" class="seg-btn" data-auth-mode="path">Path</button>
+                <button type="button" class="seg-btn" data-auth-mode="none">None</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Allowed Tools (Context Filter)</span>
+              <div class="tool-checkbox-grid">
+                <label class="tool-check">
+                  <input type="checkbox" data-tool-toggle value="validate_grok_mcp_config" checked>
+                  <span>validate_grok_mcp_config</span>
+                </label>
+                <label class="tool-check">
+                  <input type="checkbox" data-tool-toggle value="estimate_tool_budget" checked>
+                  <span>estimate_tool_budget</span>
+                </label>
+                <label class="tool-check">
+                  <input type="checkbox" data-tool-toggle value="generate_grok_snippet" checked>
+                  <span>generate_grok_snippet</span>
+                </label>
+                <label class="tool-check">
+                  <input type="checkbox" data-tool-toggle value="probe_remote_mcp">
+                  <span>probe_remote_mcp</span>
+                </label>
+                <label class="tool-check">
+                  <input type="checkbox" data-tool-toggle value="inspect_github_repo">
+                  <span>inspect_github_repo</span>
+                </label>
+                <label class="tool-check">
+                  <input type="checkbox" data-tool-toggle value="fetch_llms_txt">
+                  <span>fetch_llms_txt</span>
+                </label>
+              </div>
+            </div>
+          </form>
+
+          <div>
+            <div id="config-audit-banner" class="audit-banner status-pass" role="status">
+              <strong>Production-ready</strong>
+            </div>
+
+            <div class="code-shell">
+              <div class="code-toolbar">
+                <div class="tabs" role="tablist" aria-label="Grok client target">
+                  <button type="button" class="tab-btn active" data-snippet-tab="xai-sdk">xAI Python SDK</button>
+                  <button type="button" class="tab-btn" data-snippet-tab="responses-api">Responses API</button>
+                  <button type="button" class="tab-btn" data-snippet-tab="vercel-ai-sdk">Vercel AI SDK</button>
+                  <button type="button" class="tab-btn" data-snippet-tab="grok-build">Grok Build CLI</button>
+                  <button type="button" class="tab-btn" data-snippet-tab="grok-connectors">Connectors</button>
+                </div>
+                <button type="button" id="copy-snippet-btn" class="copy-btn">Copy</button>
+              </div>
+              <pre class="code-pre"><code id="snippet-code-output"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="linter" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-num">02 / Context Budget &amp; Safety</span>
+            <h2>MCP Schema &amp; Context Budget Linter</h2>
+            <p class="section-desc">
+              Every un-filtered MCP tool definition consumes Grok 4.7 context tokens, and xAI does not
+              enforce client-side <code>require_approval</code>. Paste any <code>tools/list</code> array to
+              score safety and compute a clean <code>allowed_tools</code> slice.
+            </p>
+          </div>
+        </div>
+
+        <div class="linter-grid">
+          <div class="panel">
+            <div class="preset-row">
+              <button type="button" id="preset-clean-btn" class="btn btn-secondary btn-small">Load grok-mcp-kit (6 tools)</button>
+              <button type="button" id="preset-bloated-btn" class="btn btn-secondary btn-small">Load Oversized 20-Tool Server</button>
+            </div>
+            <label class="field-label" for="schema-json-input">MCP <code>tools/list</code> JSON</label>
+            <textarea id="schema-json-input" class="textarea" spellcheck="false"></textarea>
+          </div>
+
+          <div class="panel">
+            <div class="score-row">
+              <div class="stat-box">
+                <span id="linter-score" class="num">100/100</span>
+                <span class="lbl">Readiness Score</span>
+              </div>
+              <div class="stat-box">
+                <span id="linter-tokens" class="num">~926</span>
+                <span class="lbl">Est. Context Tokens</span>
+              </div>
+              <div class="stat-box">
+                <span id="linter-tool-count" class="num">6</span>
+                <span class="lbl">Tools Analyzed</span>
+              </div>
+            </div>
+
+            <ul id="linter-findings" class="findings-list" aria-live="polite"></ul>
+
+            <h3 class="field-label">Heaviest Tools by Token Footprint</h3>
+            <div id="linter-bars" class="bar-list"></div>
+
+            <div class="allowed-box">
+              <div class="allowed-head">
+                <span>Recommended <code>allowed_tools</code> (read-only slice)</span>
+                <button type="button" id="copy-allowed-btn" class="btn btn-secondary btn-small">Copy array</button>
+              </div>
+              <pre id="linter-allowed-output" class="allowed-code">[]</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-num">03 / Engineering Overview</span>
+            <h2>Architecture &amp; Builder Roadmap</h2>
+            <p class="section-desc">
+              Designed for single-binary portability: run standalone tools via <code>grok-mcp-kit serve</code>
+              or place <code>grok-mcp-kit proxy</code> in front of existing internal MCP servers.
+            </p>
+          </div>
+        </div>
+
+        <div class="arch-diagram-wrap">
+          <svg viewBox="0 0 920 210" width="100%" role="img" aria-label="grok-mcp-kit request pipeline diagram">
+            <rect x="16" y="20" width="210" height="46" rx="6" fill="#FAF9F6" stroke="#C9C4B8"/>
+            <text x="121" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#141518">xAI SDK / Responses API</text>
+
+            <rect x="16" y="82" width="210" height="46" rx="6" fill="#FAF9F6" stroke="#C9C4B8"/>
+            <text x="121" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#141518">Grok Build (grok mcp)</text>
+
+            <rect x="16" y="144" width="210" height="46" rx="6" fill="#FAF9F6" stroke="#C9C4B8"/>
+            <text x="121" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#141518">grok.com/connectors &amp; Bot</text>
+
+            <line x1="226" y1="43" x2="296" y2="95" stroke="#52555E" stroke-width="1.5"/>
+            <line x1="226" y1="105" x2="296" y2="105" stroke="#52555E" stroke-width="1.5"/>
+            <line x1="226" y1="167" x2="296" y2="115" stroke="#52555E" stroke-width="1.5"/>
+
+            <rect x="296" y="34" width="290" height="142" rx="8" fill="#141518"/>
+            <text x="441" y="64" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#FAF9F6">grok-mcp-kit Gateway</text>
+            <text x="441" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#D5D8DF">Dual Auth (Bearer / Raw / Path)</text>
+            <text x="441" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#D5D8DF">Rate Limit + SSRF + Audit JSONL</text>
+            <rect x="330" y="132" width="222" height="28" rx="4" fill="#C84B1F"/>
+            <text x="441" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#FFFFFF">Policy: --allow &amp; --read-only</text>
+
+            <line x1="586" y1="78" x2="656" y2="62" stroke="#C84B1F" stroke-width="1.8"/>
+            <line x1="586" y1="132" x2="656" y2="148" stroke="#C84B1F" stroke-width="1.8"/>
+
+            <rect x="656" y="28" width="248" height="66" rx="6" fill="#F3F1EC" stroke="#C9C4B8"/>
+            <text x="780" y="55" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="#141518">serve: 6 Built-in Tools</text>
+            <text x="780" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#52555E">Config Audit · Budget · Doctor · Docs</text>
+
+            <rect x="656" y="116" width="248" height="66" rx="6" fill="#F3F1EC" stroke="#C9C4B8"/>
+            <text x="780" y="143" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="#141518">proxy: Hardened Upstream</text>
+            <text x="780" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#52555E">Strips mutating tools before Grok sees</text>
+          </svg>
+        </div>
+
+        <div class="two-col-editorial">
+          <div class="panel">
+            <h3 style="margin-top:0;font-family:var(--font-display);">Shipped in v0.1.0</h3>
+            <ul class="editorial-list">
+              <li><strong>Stateless Streamable HTTP MCP (2025-03-26):</strong> JSON-RPC 2.0 dispatcher with JSON + SSE response negotiation.</li>
+              <li><strong>Dual-Mode Auth &amp; Redaction:</strong> Constant-time checks supporting Bearer, raw Authorization headers, and opt-in path tokens.</li>
+              <li><strong>Policy Reverse Proxy:</strong> Enforces <code>--read-only</code> and <code>--allow</code> on both <code>tools/list</code> and <code>tools/call</code>.</li>
+              <li><strong>10-Point Conformance Doctor:</strong> Measures protocol health, dual-auth compatibility, safety annotations, p50/p95 latency, and token budgets.</li>
+            </ul>
+          </div>
+
+          <div class="panel panel-muted">
+            <h3 style="margin-top:0;font-family:var(--font-display);">Next on Grok for Builders</h3>
+            <ul class="editorial-list">
+              <li><strong>Grok 4.7 Multi-Server Routing Benchmarks:</strong> Stress-test tool selection accuracy when 3+ Remote MCP endpoints share context.</li>
+              <li><strong>Grok Build CLI Plugin Pack:</strong> One-command <code>grok mcp doctor</code> bridge exporting CI-ready conformance SARIF/JSON reports.</li>
+              <li><strong>Speech-to-Speech Remote MCP Latency Harness:</strong> Profile voice turn overhead with edge-hosted Remote MCP servers.</li>
+              <li><strong>Automated OAuth / Connector Probe:</strong> End-to-end validation helpers for <code>grok.com/connectors</code> &amp; Grok Bot workflows.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Built by <strong>Zel10w</strong> · MIT Licensed · Zero-dependency Python + Vanilla Web</span>
+      <div class="footer-links">
+        <a href="https://github.com/Zel10w/grok-mcp-kit" target="_blank" rel="noopener">GitHub: Zel10w/grok-mcp-kit</a>
+        <a href="https://github.com/Zel10w" target="_blank" rel="noopener">Profile: Zel10w</a>
+        <a href="https://x.com/ZongWong682864" target="_blank" rel="noopener">X: @ZongWong682864</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
